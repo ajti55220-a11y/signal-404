@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>СИГНАЛ 404: HARDCORE EDITION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-void: #050807;
+            --bg-panel: #0b110f;
+            --bg-card: #111a17;
+            --border: #1d322a;
+            --border-bright: #2c5243;
+            --emerald: #10b981;
+            --cyan: #06b6d4;
+            --amber: #f59e0b;
+            --danger: #ef4444;
+            --text-main: #e2e8e5;
+            --text-dim: #7f9a90;
+            --font-mono: "JetBrains Mono", "Fira Code", "Consolas", "Courier New", monospace;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            background: var(--bg-void);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow: hidden;
+        }
+
+        .font-mono-crt { font-family: var(--font-mono); }
+
+        /* Лёгкий CRT-эффект */
+        .crt-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 900;
+            background:
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.16) 50%),
+                linear-gradient(90deg, rgba(16, 185, 129, 0.02), rgba(0, 0, 0, 0), rgba(6, 182, 212, 0.02));
+            background-size: 100% 3px, 6px 100%;
+            opacity: 0.55;
+        }
+
+        .glow-emerald { box-shadow: 0 0 22px rgba(16, 185, 129, 0.18); }
+
+        .pulse-dot { animation: pulseDot 1.8s infinite ease-in-out; }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.85); }
+        }
+
+        .msg-in-anim { animation: msgIn 0.2s ease-out; }
+        @keyframes msgIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #070b0a; }
+        ::-webkit-scrollbar-thumb { background: #1f392f; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2c5243; }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden select-none">
+    <div class="crt-overlay"></div>
+
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+    <header class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#080d0b] border-b border-[#1d322a] z-20 shrink-0">
+        <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] pulse-dot"></span>
+            <div>
+                <div class="font-mono-crt font-bold text-sm sm:text-base tracking-widest text-emerald-400">СИГНАЛ 404</div>
+                <div class="font-mono-crt text-[10px] text-[#7f9a90] hidden sm:block" id="ui-case-label">ХАРДКОР-ВЕРСИЯ</div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+            <!-- Таймер -->
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#111a17] border border-[#1d322a] font-mono-crt text-xs">
+                <span class="text-[#7f9a90]">ВРЕМЯ</span>
+                <span class="font-bold text-amber-400" id="ui-timer">08:00</span>
+            </div>
+
+            <!-- Шкала риска -->
+            <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#111a17] border border-[#1d322a] font-mono-crt text-xs">
+                <span class="text-[#7f9a90]">РИСК</span>
+                <span class="font-bold text-rose-400" id="ui-strikes">0/3</span>
+            </div>
+
+            <!-- Звук -->
+            <button id="btn-mute" class="px-2.5 py-1 rounded-lg bg-[#111a17] border border-[#1d322a] hover:border-emerald-500 text-xs font-mono-crt transition" title="Включить или выключить звук">🔊</button>
+
+            <!-- Меню -->
+            <button id="btn-menu" class="px-2.5 py-1 rounded-lg bg-[#111a17] border border-[#1d322a] hover:border-cyan-400 text-xs font-mono-crt text-cyan-300 transition">☰ МЕНЮ</button>
+        </div>
+    </header>
+
+    <!-- СТАРТОВЫЙ ЭКРАН -->
+    <div id="screen-menu" class="flex-1 overflow-y-auto p-4 sm:p-8 flex flex-col items-center justify-start sm:justify-center bg-[radial-gradient(circle_at_top,#0f201a_0%,#050807_65%)]">
+        <div class="w-full max-w-4xl space-y-6">
+            <div class="text-center space-y-2">
+                <div class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 font-mono-crt text-xs tracking-widest">
+                    ОТДЕЛ-404 // КИБЕР-ДЕТЕКТИВНЫЙ СИМУЛЯТОР
+                </div>
+                <h1 class="font-mono-crt text-3xl sm:text-5xl font-extrabold tracking-wider text-white drop-shadow-[0_0_20px_rgba(16,185,129,0.35)]">
+                    СИГНАЛ 404
+                </h1>
+                <p class="text-sm text-[#7f9a90] max-w-xl mx-auto">
+                    Допрашивайте подозреваемых, расшифровывайте перехваченные шифры в терминале, предъявляйте улики и вычислите предателя до истечения таймера.
+                </p>
+            </div>
+
+            <!-- Переключатель «Без подсказок» и запуск процедурного дела #001-#100 -->
+            <div class="bg-[#0b110f] border border-[#1d322a] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 glow-emerald">
+                <label class="flex items-center gap-3 cursor-pointer select-none">
+                    <input type="checkbox" id="chk-hardcore" class="w-5 h-5 accent-amber-500 cursor-pointer">
+                    <div>
+                        <div class="font-mono-crt font-bold text-amber-400 text-sm">БЕЗ ПОДСКАЗОК</div>
+                        <div class="text-xs text-[#7f9a90]">Отключает подсказки команд и намёки на тип шифра в логах.</div>
+                    </div>
+                </label>
+
+                <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-center md:justify-end">
+                    <div class="flex items-center gap-1.5 bg-[#111a17] border border-[#2c5243] rounded-xl px-2.5 py-1.5">
+                        <span class="font-mono-crt text-xs text-[#7f9a90]">№</span>
+                        <input type="number" id="input-case-num" min="1" max="100" value="1" class="w-14 bg-transparent text-emerald-300 font-mono-crt font-bold text-sm outline-none text-center">
+                        <button id="btn-launch-num" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/50 text-cyan-300 font-mono-crt text-xs font-bold transition">ОТКРЫТЬ</button>
+                    </div>
+                    <button id="btn-random-case" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#052016] font-mono-crt font-extrabold text-sm tracking-wide transition shadow-[0_0_20px_rgba(16,185,129,0.35)]">
+                        🎲 СЛУЧАЙНОЕ ДЕЛО
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3 классических дела -->
+            <div class="space-y-2.5">
+                <div class="font-mono-crt text-xs tracking-widest text-[#7f9a90] uppercase">Классические сюжетные дела</div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="classic-cases-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОСНОВНОЙ ЭКРАН ИГРЫ -->
+    <div id="screen-game" class="hidden flex-1 flex flex-col overflow-hidden">
+        <!-- Вкладки -->
+        <nav class="flex bg-[#090f0d] border-b border-[#1d322a] shrink-0">
+            <button class="game-tab flex-1 py-2.5 px-2 font-mono-crt text-xs sm:text-sm font-bold tracking-wider border-b-2 border-emerald-500 text-emerald-400 bg-emerald-500/5 transition" data-tab="chats">
+                💬 ЧАТЫ
+                <span id="badge-chats" class="hidden ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-400 text-black font-extrabold">0</span>
+            </button>
+            <button class="game-tab flex-1 py-2.5 px-2 font-mono-crt text-xs sm:text-sm font-bold tracking-wider border-b-2 border-transparent text-[#7f9a90] hover:text-white transition" data-tab="evidence">
+                📁 УЛИКИ
+                <span id="badge-evidence" class="hidden ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-cyan-400 text-black font-extrabold">0</span>
+            </button>
+            <button class="game-tab flex-1 py-2.5 px-2 font-mono-crt text-xs sm:text-sm font-bold tracking-wider border-b-2 border-transparent text-[#7f9a90] hover:text-white transition" data-tab="terminal">
+                ⌨️ ТЕРМИНАЛ
+            </button>
+        </nav>
+
+        <!-- Контейнер вкладок -->
+        <main class="flex-1 overflow-hidden relative">
+            <!-- ВКЛАДКА 1: ЧАТЫ -->
+            <section id="view-chats" class="flex flex-col md:flex-row h-full w-full overflow-hidden">
+                <aside id="contacts-list" class="w-full md:w-72 shrink-0 bg-[#090e0c] border-b md:border-b-0 md:border-r border-[#1d322a] flex md:flex-col overflow-x-auto md:overflow-y-auto"></aside>
+                <div class="flex-1 flex flex-col min-w-0 bg-[#0b110f] overflow-hidden">
+                    <!-- Шапка активного чата -->
+                    <div class="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-[#1d322a] bg-[#0a0f0d] shrink-0">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div id="chat-avatar" class="w-9 h-9 rounded-lg flex items-center justify-center font-mono-crt font-bold text-sm border border-[#2c5243] shrink-0">?</div>
+                            <div class="min-w-0">
+                                <div id="chat-name" class="font-bold text-sm truncate">-</div>
+                                <div id="chat-role" class="font-mono-crt text-[11px] text-[#7f9a90] truncate">-</div>
+                            </div>
+                        </div>
+                        <div id="trust-wrap" class="hidden sm:flex items-center gap-2 shrink-0">
+                            <span class="font-mono-crt text-[10px] text-[#7f9a90]">ДОВЕРИЕ</span>
+                            <div class="w-20 h-2 rounded-full bg-[#17231f] overflow-hidden border border-[#1d322a]">
+                                <div id="trust-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 50%"></div>
+                            </div>
+                            <span id="trust-val" class="font-mono-crt text-[11px] text-emerald-400">50%</span>
+                        </div>
+                    </div>
+
+                    <!-- Лента сообщений -->
+                    <div id="messages-list" class="flex-1 overflow-y-auto p-4 space-y-3 select-text"></div>
+
+                    <!-- Варианты ответов -->
+                    <div class="p-3 border-t border-[#1d322a] bg-[#090e0c] shrink-0">
+                        <div id="reply-options" class="flex flex-wrap gap-2"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ВКЛАДКА 2: УЛИКИ -->
+            <section id="view-evidence" class="hidden h-full overflow-y-auto p-4 sm:p-6 space-y-5 select-text">
+                <!-- Собранные улики -->
+                <div class="bg-[#090e0c] border border-[#1d322a] rounded-2xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="font-mono-crt text-sm font-bold text-emerald-400">СОБРАННЫЕ УЛИКИ И ПЕРЕХВАЧЕННЫЕ ДАННЫЕ</h2>
+                        <span id="ev-counter" class="font-mono-crt text-xs text-amber-400">0/4</span>
+                    </div>
+                    <div id="evidence-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- Досье на подозреваемых -->
+                <div class="bg-[#090e0c] border border-[#1d322a] rounded-2xl p-4">
+                    <h2 class="font-mono-crt text-sm font-bold text-cyan-400 mb-3">ДОСЬЕ НА ПОДОЗРЕВАЕМЫХ</h2>
+                    <div id="suspects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+                </div>
+
+                <!-- Сейф расшифровки -->
+                <div class="bg-[#090e0c] border border-[#1d322a] rounded-2xl p-4">
+                    <h2 class="font-mono-crt text-sm font-bold text-amber-400 mb-2">СЕЙФ РАСШИФРОВКИ</h2>
+                    <p class="text-xs text-[#7f9a90] mb-3">Введите расшифрованный ключ доступа из терминала, чтобы открыть финальный лог.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <input type="text" id="vault-input" class="flex-1 min-w-[180px] bg-[#050807] border border-[#2c5243] focus:border-emerald-400 rounded-xl px-3 py-2 font-mono-crt text-sm text-emerald-300 outline-none" placeholder="ВВЕДИТЕ КЛЮЧ...">
+                        <button id="btn-vault-unlock" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#052016] font-mono-crt font-bold text-xs transition">РАСШИФРОВАТЬ</button>
+                    </div>
+                    <div id="vault-msg" class="font-mono-crt text-xs mt-2"></div>
+                </div>
+
+                <!-- Вынесение вердикта -->
+                <div class="bg-[#090e0c] border border-rose-500/30 rounded-2xl p-4">
+                    <h2 class="font-mono-crt text-sm font-bold text-rose-400 mb-2">ВЫНЕСТИ ВЕРДИКТ</h2>
+                    <p class="text-xs text-[#7f9a90] mb-3">Выбирайте виновного внимательно. Неверное обвинение немедленно завершит дело провалом.</p>
+                    <div id="verdict-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                </div>
+            </section>
+
+            <!-- ВКЛАДКА 3: ТЕРМИНАЛ -->
+            <section id="view-terminal" class="hidden h-full flex flex-col bg-[#040706] p-3 sm:p-4 font-mono-crt">
+                <div class="flex flex-wrap gap-1.5 mb-2.5 shrink-0">
+                    <button class="term-quick px-2 py-1 rounded bg-[#0e1613] border border-[#1d322a] hover:border-emerald-400 text-[11px] text-[#7f9a90] hover:text-emerald-300" data-cmd="help">help</button>
+                    <button class="term-quick px-2 py-1 rounded bg-[#0e1613] border border-[#1d322a] hover:border-emerald-400 text-[11px] text-[#7f9a90] hover:text-emerald-300" data-cmd="status">status</button>
+                    <button class="term-quick px-2 py-1 rounded bg-[#0e1613] border border-[#1d322a] hover:border-emerald-400 text-[11px] text-[#7f9a90] hover:text-emerald-300" data-cmd="logs">logs</button>
+                    <button class="term-quick px-2 py-1 rounded bg-[#0e1613] border border-[#1d322a] hover:border-emerald-400 text-[11px] text-[#7f9a90] hover:text-emerald-300" data-cmd="scan">scan</button>
+                    <button class="term-quick px-2 py-1 rounded bg-[#0e1613] border border-[#1d322a] hover:border-emerald-400 text-[11px] text-[#7f9a90] hover:text-emerald-300" data-cmd="trace">trace</button>
+                    <button class="term-quick px-2 py-1 rounded bg-[#0e1613] border border-[#1d322a] hover:border-emerald-400 text-[11px] text-[#7f9a90] hover:text-emerald-300" data-cmd="clear">clear</button>
+                </div>
+                <div id="term-output" class="flex-1 overflow-y-auto text-xs sm:text-sm leading-relaxed whitespace-pre-wrap break-words select-text pb-3 text-[#b7d4c8]"></div>
+                <div class="flex items-center gap-2 pt-2.5 border-t border-[#1d322a] shrink-0">
+                    <span class="text-emerald-400 font-bold text-xs sm:text-sm shrink-0">detective@sec404:~$</span>
+                    <input type="text" id="term-input" class="flex-1 bg-transparent text-white text-xs sm:text-sm outline-none select-text" placeholder="Введите команду (help)..." autocomplete="off" spellcheck="false">
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- МОДАЛКА ПРЕДЪЯВЛЕНИЯ УЛИКИ -->
+    <div id="modal-evidence" class="fixed inset-0 bg-black/75 z-[950] hidden items-center justify-center p-4">
+        <div class="w-full max-w-md bg-[#0b110f] border border-[#2c5243] rounded-2xl p-4 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-mono-crt font-bold text-sm text-amber-400">ПРЕДЪЯВИТЬ УЛИКУ</h3>
+                <button id="btn-close-modal" class="px-2 py-1 rounded bg-[#111a17] border border-[#1d322a] text-xs hover:text-white">✕</button>
+            </div>
+            <div id="modal-ev-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА КОНЦОВКИ -->
+    <div id="modal-ending" class="fixed inset-0 bg-[#040706]/95 z-[1000] hidden items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-[#0b110f] border border-[#2c5243] rounded-2xl p-6 text-center space-y-4 glow-emerald">
+            <div id="end-tag" class="inline-block px-3 py-1 rounded-full font-mono-crt text-xs font-bold tracking-widest">ФИНАЛ</div>
+            <h2 id="end-title" class="font-mono-crt text-2xl sm:text-3xl font-extrabold text-white">ДЕЛО ЗАКРЫТО</h2>
+            <p id="end-desc" class="text-sm text-[#7f9a90] leading-relaxed"></p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
+                <div class="bg-[#111a17] border border-[#1d322a] rounded-xl p-2.5">
+                    <div id="stat-time" class="font-mono-crt font-bold text-emerald-400 text-base">00:00</div>
+                    <div class="text-[10px] text-[#7f9a90]">ОСТАЛОСЬ</div>
+                </div>
+                <div class="bg-[#111a17] border border-[#1d322a] rounded-xl p-2.5">
+                    <div id="stat-strikes" class="font-mono-crt font-bold text-rose-400 text-base">0/3</div>
+                    <div class="text-[10px] text-[#7f9a90]">ОШИБКИ</div>
+                </div>
+                <div class="bg-[#111a17] border border-[#1d322a] rounded-xl p-2.5">
+                    <div id="stat-clues" class="font-mono-crt font-bold text-cyan-400 text-base">0/4</div>
+                    <div class="text-[10px] text-[#7f9a90]">УЛИКИ</div>
+                </div>
+                <div class="bg-[#111a17] border border-[#1d322a] rounded-xl p-2.5">
+                    <div id="stat-cipher" class="font-mono-crt font-bold text-amber-400 text-base">НЕТ</div>
+                    <div class="text-[10px] text-[#7f9a90]">ШИФР</div>
+                </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+                <button id="btn-replay" class="px-5 py-2.5 rounded-xl bg-[#111a17] hover:bg-[#1a2622] border border-[#2c5243] text-white font-mono-crt font-bold text-xs transition">↻ ПЕРЕЗАПУСК</button>
+                <button id="btn-next-random" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#052016] font-mono-crt font-extrabold text-xs transition">🎲 СЛЕД. СЛУЧАЙНОЕ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЕ -->
+    <div id="toast" class="fixed bottom-4 right-4 z-[980] hidden px-4 py-2.5 rounded-xl bg-[#0e1f19] border border-emerald-500 text-emerald-100 font-mono-crt text-xs shadow-2xl"></div>
+
+    <script>
+        /* =========================================================
+           1. ЗВУКОВОЙ ДВИЖОК (Web Audio API)
+        ========================================================= */
+        let isMuted = false;
+        let audioCtx = null;
+
+        function playTone(freq, dur = 0.08, type = 'sine', vol = 0.07) {
+            if (isMuted) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.value = freq;
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + dur);
+            } catch (e) {}
+        }
+
+        const sfx = {
+            ping: () => { playTone(620, 0.06, 'triangle', 0.06); setTimeout(() => playTone(820, 0.08, 'triangle', 0.05), 55); },
+            clue: () => { playTone(440, 0.08, 'sine', 0.07); setTimeout(() => playTone(660, 0.14, 'sine', 0.07), 80); },
+            key: () => playTone(320 + Math.random() * 80, 0.03, 'square', 0.025),
+            err: () => { playTone(180, 0.16, 'sawtooth', 0.07); setTimeout(() => playTone(140, 0.2, 'sawtooth', 0.06), 110); },
+            win: () => { playTone(523, 0.12, 'triangle', 0.08); setTimeout(() => playTone(659, 0.12, 'triangle', 0.08), 110); setTimeout(() => playTone(784, 0.26, 'triangle', 0.08), 220); }
+        };
+
+        document.getElementById('btn-mute').addEventListener('click', (e) => {
+            isMuted = !isMuted;
+            e.target.textContent = isMuted ? '🔇' : '🔊';
+        });
+
+        /* =========================================================
+           2. ШИФРЫ (Base64, Hex, Caesar, Binary)
+        ========================================================= */
+        function encodeB64(str) { return btoa(unescape(encodeURIComponent(str))); }
+        function decodeB64(str) { return decodeURIComponent(escape(atob(str.trim()))); }
+        function encodeHex(str) { return Array.from(str).map(c => c.charCodeAt(0).toString(16).padStart(2, '0')).join(''); }
+        function decodeHex(hex) {
+            const clean = hex.replace(/\s+/g, '');
+            let out = '';
+            for (let i = 0; i < clean.length; i += 2) out += String.fromCharCode(parseInt(clean.substr(i, 2), 16));
+            return out;
+        }
+        function caesarShift(str, shift) {
+            const s = ((shift % 26) + 26) % 26;
+            return str.replace(/[A-Z]/g, ch => String.fromCharCode((ch.charCodeAt(0) - 65 + s) % 26 + 65))
+                      .replace(/[a-z]/g, ch => String.fromCharCode((ch.charCodeAt(0) - 97 + s) % 26 + 97));
+        }
+        function encodeBin(str) { return Array.from(str).map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join(' '); }
+        function decodeBin(bin) { return bin.trim().split(/\s+/).map(b => String.fromCharCode(parseInt(b, 2))).join(''); }
+
+        /* =========================================================
+           3. ГЕНЕРАТОР ДЕЛ (3 КЛАССИЧЕСКИХ + 100 ПРОЦЕДУРНЫХ НА СИДЕ)
+        ========================================================= */
+        function mulberry32(a) {
+            return function() {
+                let t = a += 0x6D2B79F5;
+                t = Math.imul(t ^ t >>> 15, t | 1);
+                t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+            };
+        }
+
+        const CLASSIC_CASES = [
+            {
+                id: 'C1', code: '№01', title: 'СИГНАЛ 404', location: 'Дата-центр // Сектор Б',
+                incident: 'В 02:14 произошла утечка корневых ключей шифрования.', cipherType: 'b64', plainKey: 'ZERO404',
+                culpritIdx: 0, badge: 'ДАТА-ЦЕНТР',
+                suspects: [
+                    { name: 'Ольга Громова', role: 'Архивариус', alibi: 'Утверждает, что находилась в архиве C.', motive: 'Обошли с повышением до главы отдела.', trust: 55, avatar: 'О', cls: 'bg-emerald-500/15 text-emerald-400' },
+                    { name: 'Марк Волков', role: 'Начальник охраны', alibi: 'Патрулировал северный коридор.', motive: 'Крупные карточные долги.', trust: 45, avatar: 'М', cls: 'bg-amber-500/15 text-amber-400' },
+                    { name: 'Виктор Сокол', role: 'Системный администратор', alibi: 'Удалённо перезагружал резервный узел.', motive: 'Получил предложение от конкурентов.', trust: 50, avatar: 'В', cls: 'bg-cyan-500/15 text-cyan-400' }
+                ]
+            },
+            {
+                id: 'C2', code: '№02', title: 'ПРИЗРАК В СЕТИ', location: 'Финансовый шлюз // Ядро',
+                incident: 'В 03:41 зафиксирована скрытая подмена сертификатов.', cipherType: 'hex', plainKey: 'GOLD99',
+                culpritIdx: 1, badge: 'ФИН-ШЛЮЗ',
+                suspects: [
+                    { name: 'Елена Котова', role: 'Офицер комплаенса', alibi: 'Проверяла квартальный отчёт.', motive: 'Недовольна заморозкой премии.', trust: 50, avatar: 'Е', cls: 'bg-emerald-500/15 text-emerald-400' },
+                    { name: 'Дмитрий Кравц', role: 'Криптоинженер', alibi: 'Обновлял TLS-прокси на периметре.', motive: 'Скрытый офшорный счёт.', trust: 40, avatar: 'Д', cls: 'bg-amber-500/15 text-amber-400' },
+                    { name: 'София Лим', role: 'Администратор БД', alibi: 'Запускала холодную репликацию.', motive: 'Тайный поиск инвестиций.', trust: 55, avatar: 'С', cls: 'bg-cyan-500/15 text-cyan-400' }
+                ]
+            },
+            {
+                id: 'C3', code: '№03', title: 'ОБЪЕКТ ОМЕГА', location: 'Биолаборатория // Секция 4',
+                incident: 'Во время карантина скопирована закрытая формула.', cipherType: 'caesar', plainKey: 'OMEGAX',
+                culpritIdx: 2, badge: 'БИОЛАБ',
+                suspects: [
+                    { name: 'Игорь Ридов', role: 'Ведущий химик', alibi: 'Снимал телеметрию центрифуги.', motive: 'Спор о правах на патент.', trust: 50, avatar: 'И', cls: 'bg-emerald-500/15 text-emerald-400' },
+                    { name: 'Кира Белова', role: 'Биобезопасность', alibi: 'Следила за датчиками шлюза.', motive: 'Личный конфликт с Ридовым.', trust: 45, avatar: 'К', cls: 'bg-amber-500/15 text-amber-400' },
+                    { name: 'Антон Зубов', role: 'Лаборант', alibi: 'Переставлял криоконтейнеры в крыле А.', motive: 'Шантаж со стороны синдиката.', trust: 50, avatar: 'А', cls: 'bg-cyan-500/15 text-cyan-400' }
+                ]
+            }
+        ];
+
+        const POOL_LOCS = ['Орбитальный ретранслятор №9', 'Диспетчерская метрополитена', 'Портовый логистический узел', 'Ядерная телеметрия «Север»', 'Кластер обучения ИИ', 'Узел связи посольства', 'Энергоподстанция №14', 'Квантовая лаборатория'];
+        const POOL_INC = ['Внедрена вредоносная прошивка.', 'Клонирован мастер-токен доступа.', 'Выгружен зашифрованный архив.', 'Стёрты правила межсетевого экрана.', 'Изменены логи чёрного ящика.'];
+        const POOL_NAMES = ['Алексей Орлов', 'Надежда Титова', 'Тимур Алиев', 'Юлия Сафонова', 'Самир Каримов', 'Клара Демина', 'Артур Глебов', 'Марина Соина', 'Лука Морозов', 'Зара Исаева', 'Илья Крылов', 'Полина Рогова', 'Денис Фомин', 'Фая Новикова', 'Омар Беков', 'Нина Власова'];
+        const POOL_ROLES = ['Инженер сетей', 'Ночной охранник', 'DevOps-инженер', 'Аналитик аудита', 'Техник прошивок', 'Операционный директор', 'Кладовщик архива'];
+        const POOL_ALIBIS = ['Проверял холодные бэкапы в секторе 2.', 'Был на перерыве у южной лестницы.', 'Закрывал срочную заявку подрядчика.', 'Калибровал температурные датчики.'];
+        const POOL_MOTIVES = ['Отказали в повышении.', 'Подозрительные криптопереводы.', 'Оффер от конкурентов.', 'Доступ к старым админ-ключам.'];
+        const POOL_KEYS = ['VORTEX', 'CIPHER', 'NEXUS', 'SHADOW', 'PULSE', 'DELTA', 'KRONOS', 'SPECTRE'];
+        const CIPHER_TYPES = ['b64', 'hex', 'caesar', 'bin'];
+
+        function buildCaseData(seedNum, classicDef = null) {
+            const rng = mulberry32(seedNum * 9973 + 42);
+            const pick = arr => arr[Math.floor(rng() * arr.length)];
+
+            let def = classicDef;
+            if (!def) {
+                const usedNames = new Set();
+                const suspects = [];
+                const classes = ['bg-emerald-500/15 text-emerald-400', 'bg-amber-500/15 text-amber-400', 'bg-cyan-500/15 text-cyan-400'];
+                for (let i = 0; i < 3; i++) {
+                    let name = pick(POOL_NAMES);
+                    while (usedNames.has(name)) name = pick(POOL_NAMES);
+                    usedNames.add(name);
+                    suspects.push({
+                        name,
+                        role: pick(POOL_ROLES),
+                        alibi: pick(POOL_ALIBIS),
+                        motive: pick(POOL_MOTIVES),
+                        trust: 40 + Math.floor(rng() * 20),
+                        avatar: name[0],
+                        cls: classes[i]
+                    });
+                }
+                def = {
+                    id: 'R' + seedNum,
+                    code: '№' + String(seedNum).padStart(3, '0'),
+                    title: `ОПЕРАЦИЯ «${pick(POOL_KEYS)}-${String(seedNum).padStart(2, '0')}»`,
+                    location: pick(POOL_LOCS),
+                    incident: pick(POOL_INC),
+                    cipherType: pick(CIPHER_TYPES),
+                    plainKey: `${pick(POOL_KEYS)}${10 + Math.floor(rng() * 89)}`,
+                    culpritIdx: Math.floor(rng() * 3),
+                    suspects
+                };
+            }
+
+            const shift = 3;
+            let encodedKey = def.plainKey;
+            let cmdHint = '';
+            if (def.cipherType === 'b64') {
+                encodedKey = encodeB64(def.plainKey);
+                cmdHint = `b64 ${encodedKey}`;
+            } else if (def.cipherType === 'hex') {
+                encodedKey = encodeHex(def.plainKey);
+                cmdHint = `hex ${encodedKey}`;
+            } else if (def.cipherType === 'caesar') {
+                encodedKey = caesarShift(def.plainKey, shift);
+                cmdHint = `caesar ${encodedKey} -${shift}`;
+            } else {
+                encodedKey = encodeBin(def.plainKey);
+                cmdHint = `bin ${encodedKey}`;
+            }
+
+            const culprit = def.suspects[def.culpritIdx];
+            const evidenceDB = {
+                ev_log: {
+                    id: 'ev_log',
+                    title: `Журнал доступа (${def.location})`,
+                    desc: `Зафиксирован аномальный вход по пропуску: ${culprit.name} (${culprit.role}).`,
+                    targetIdx: def.culpritIdx
+                },
+                ev_scan: {
+                    id: 'ev_scan',
+                    title: 'Перехваченный файл: vault.enc',
+                    desc: `Шифр [${def.cipherType.toUpperCase()}]: ${encodedKey}`,
+                    targetIdx: def.culpritIdx
+                },
+                ev_trace: {
+                    id: 'ev_trace',
+                    title: 'Трассировка исходящего IP',
+                    desc: `Пакет данных ушёл с терминала рядом с рабочим местом: ${culprit.name}.`,
+                    targetIdx: def.culpritIdx
+                },
+                ev_vault: {
+                    id: 'ev_vault',
+                    title: 'Расшифрованный финальный лог',
+                    desc: `ПОДТВЕРЖДЕНО: ключ «${def.plainKey}» активировал(а) ${culprit.name}. Алиби сфабриковано.`,
+                    targetIdx: def.culpritIdx
+                }
+            };
+
+            return { ...def, shift, encodedKey, cmdHint, evidenceDB };
+        }
+
+        /* =========================================================
+           4. СОСТОЯНИЕ ИГРЫ И ИНТЕРФЕЙС
+        ========================================================= */
+        let activeCase = null;
+        let state = {};
+        let timerInterval = null;
+
+        function renderClassicMenu() {
+            const grid = document.getElementById('classic-cases-grid');
+            grid.innerHTML = CLASSIC_CASES.map((c, idx) => `
+                <button onclick="startCase(${idx + 1}, true)" class="text-left bg-[#0b110f] hover:bg-[#141f1b] border border-[#1d322a] hover:border-emerald-500 rounded-2xl p-4 transition group flex flex-col gap-2">
+                    <div class="flex items-center justify-between w-full">
+                        <span class="font-mono-crt text-xs font-bold text-emerald-400">${c.code} // ${c.badge}</span>
+                        <span class="text-[#7f9a90] group-hover:text-emerald-400 transition">→</span>
+                    </div>
+                    <div class="font-mono-crt font-extrabold text-white text-base">${c.title}</div>
+                    <div class="text-xs text-[#7f9a90]">${c.incident}</div>
+                </button>
+            `).join('');
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._tTimer);
+            window._tTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+
+        function startCase(num, isClassic = false) {
+            const clamped = Math.max(1, Math.min(100, parseInt(num, 10) || 1));
+            const hardcore = document.getElementById('chk-hardcore').checked;
+            activeCase = isClassic ? buildCaseData(clamped, CLASSIC_CASES[clamped - 1]) : buildCaseData(clamped);
+
+            state = {
+                hardcore,
+                timeLeft: 480,
+                strikes: 0,
+                activeTab: 'chats',
+                activeChat: 's0',
+                foundEvidence: [],
+                unreadChats: { s0: 0, s1: 1, s2: 1, anon: 1 },
+                unreadEvidence: 0,
+                vaultUnlocked: false,
+                ended: false,
+                suspectTrust: activeCase.suspects.map(s => s.trust),
+                asked: { s0: {}, s1: {}, s2: {}, anon: {} },
+                messages: {
+                    s0: [{ type: 'in', text: `Только что узнал(а) о происшествии на объекте «${activeCase.location}». ${activeCase.incident}` }],
+                    s1: [{ type: 'in', text: `Не смотрите на меня. Моё алиби: ${activeCase.suspects[1].alibi}` }],
+                    s2: [{ type: 'in', text: `Говорите быстрее. У меня много работы.` }],
+                    anon: [{ type: 'in', text: `Не верь никому. Загляни в ТЕРМИНАЛ (logs, scan, trace), чтобы вытащить факты.` }]
+                }
+            };
+
+            document.getElementById('screen-menu').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('hidden');
+            document.getElementById('ui-case-label').textContent = `${activeCase.code} // ${activeCase.title}${hardcore ? ' [БЕЗ ПОДСКАЗОК]' : ''}`;
+            document.getElementById('vault-input').value = '';
+            document.getElementById('vault-msg').textContent = '';
+            document.getElementById('term-output').innerHTML = '';
+
+            termPrint(`ТЕРМИНАЛ ОТДЕЛА-404 // ${activeCase.title} (${activeCase.location})`, 'text-emerald-400 font-bold');
+            termPrint(hardcore ? '[РЕЖИМ «БЕЗ ПОДСКАЗОК» АКТИВЕН]' : 'Введите «help» для списка команд.', hardcore ? 'text-amber-400' : 'text-[#7f9a90]');
+
+            switchTab('chats');
+            updateTopHUD();
+            renderContacts();
+            renderMessages();
+            renderEvidence();
+            renderVerdictButtons();
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (state.ended) return;
+                state.timeLeft--;
+                updateTopHUD();
+                if (state.timeLeft <= 0) finishGame('time');
+            }, 1000);
+        }
+
+        function updateTopHUD() {
+            const mm = String(Math.floor(Math.max(0, state.timeLeft) / 60)).padStart(2, '0');
+            const ss = String(Math.max(0, state.timeLeft) % 60).padStart(2, '0');
+            const timerEl = document.getElementById('ui-timer');
+            timerEl.textContent = `${mm}:${ss}`;
+            timerEl.className = state.timeLeft < 60 ? 'font-bold text-rose-500 animate-pulse' : 'font-bold text-amber-400';
+
+            document.getElementById('ui-strikes').textContent = `${state.strikes}/3`;
+
+            const unreadC = Object.values(state.unreadChats).reduce((a, b) => a + b, 0);
+            const bc = document.getElementById('badge-chats');
+            bc.textContent = unreadC;
+            bc.classList.toggle('hidden', unreadC === 0);
+
+            const be = document.getElementById('badge-evidence');
+            be.textContent = state.unreadEvidence;
+            be.classList.toggle('hidden', state.unreadEvidence === 0);
+        }
+
+        function addStrike(reason) {
+            state.strikes++;
+            sfx.err();
+            showToast(`⚠️ ОШИБКА ${state.strikes}/3: ${reason}`);
+            updateTopHUD();
+            if (state.strikes >= 3) finishGame('strikes');
+        }
+
+        function addEvidence(id) {
+            if (state.foundEvidence.includes(id)) return false;
+            state.foundEvidence.push(id);
+            sfx.clue();
+            if (state.activeTab !== 'evidence') state.unreadEvidence++;
+            showToast(`📁 Новая улика: ${activeCase.evidenceDB[id].title}`);
+            renderEvidence();
+            updateTopHUD();
+            return true;
+        }
+
+        function getChatContact(key) {
+            if (key === 'anon') {
+                return { name: 'НЕИЗВЕСТНЫЙ', role: 'зашифрованный канал', avatar: '?', cls: 'bg-rose-500/15 text-rose-400', trust: null };
+            }
+            const idx = parseInt(key[1], 10);
+            const s = activeCase.suspects[idx];
+            return { name: s.name, role: s.role, avatar: s.avatar, cls: s.cls, trust: state.suspectTrust[idx], idx };
+        }
+
+        function renderContacts() {
+            const box = document.getElementById('contacts-list');
+            const keys = ['s0', 's1', 's2', 'anon'];
+            box.innerHTML = keys.map(k => {
+                const c = getChatContact(k);
+                const unread = state.unreadChats[k] || 0;
+                const active = state.activeChat === k;
+                const last = state.messages[k][state.messages[k].length - 1]?.text || '';
+                return `
+                    <button onclick="selectChat('${k}')" class="min-w-[165px] md:min-w-0 md:w-full text-left flex items-center gap-3 p-3 border-r md:border-r-0 md:border-b border-[#1d322a]/70 transition ${active ? 'bg-[#17231f] border-b-2 md:border-b-0 md:border-l-2 border-emerald-500' : 'hover:bg-[#111a17]'}">
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center font-mono-crt font-bold text-sm border border-[#2c5243] shrink-0 ${c.cls}">${c.avatar}</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="font-semibold text-xs text-white truncate">${c.name}</span>
+                                ${unread ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-400 text-black font-mono-crt text-[9px] font-bold">${unread}</span>` : ''}
+                            </div>
+                            <div class="text-[11px] text-[#7f9a90] truncate">${last}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectChat(k) {
+            state.activeChat = k;
+            state.unreadChats[k] = 0;
+            renderContacts();
+            renderMessages();
+            updateTopHUD();
+        }
+
+        function pushChatMsg(chatKey, type, text, withTyping = false) {
+            const doPush = () => {
+                state.messages[chatKey].push({ type, text });
+                if (type === 'in') {
+                    sfx.ping();
+                    if (state.activeTab !== 'chats' || state.activeChat !== chatKey) {
+                        state.unreadChats[chatKey] = (state.unreadChats[chatKey] || 0) + 1;
+                    }
+                }
+                renderContacts();
+                if (state.activeChat === chatKey) renderMessages();
+                updateTopHUD();
+            };
+            if (withTyping) {
+                const list = document.getElementById('messages-list');
+                const typ = document.createElement('div');
+                typ.className = 'text-xs font-mono-crt text-emerald-400 animate-pulse';
+                typ.textContent = `${getChatContact(chatKey).name} печатает...`;
+                list.appendChild(typ);
+                list.scrollTop = list.scrollHeight;
+                setTimeout(() => { typ.remove(); doPush(); }, 650);
+            } else {
+                doPush();
+            }
+        }
+
+        function renderMessages() {
+            const c = getChatContact(state.activeChat);
+            const av = document.getElementById('chat-avatar');
+            av.className = `w-9 h-9 rounded-lg flex items-center justify-center font-mono-crt font-bold text-sm border border-[#2c5243] shrink-0 ${c.cls}`;
+            av.textContent = c.avatar;
+            document.getElementById('chat-name').textContent = c.name;
+            document.getElementById('chat-role').textContent = c.role;
+
+            const trustWrap = document.getElementById('trust-wrap');
+            if (c.trust === null) {
+                trustWrap.classList.add('hidden');
+            } else {
+                trustWrap.classList.remove('hidden');
+                trustWrap.classList.add('sm:flex');
+                document.getElementById('trust-bar').style.width = `${c.trust}%`;
+                document.getElementById('trust-bar').className = `h-full transition-all duration-300 ${c.trust < 30 ? 'bg-rose-500' : c.trust < 60 ? 'bg-amber-400' : 'bg-emerald-500'}`;
+                document.getElementById('trust-val').textContent = `${c.trust}%`;
+            }
+
+            const list = document.getElementById('messages-list');
+            list.innerHTML = state.messages[state.activeChat].map(m => `
+                <div class="msg-in-anim max-w-[82%] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm leading-relaxed ${m.type === 'out' ? 'ml-auto bg-emerald-500/15 border border-emerald-500/40 text-emerald-50' : 'mr-auto bg-[#111a17] border border-[#1d322a] text-[#e2e8e5]'}">
+                    ${m.text}
+                </div>
+            `).join('');
+            list.scrollTop = list.scrollHeight;
+
+            renderReplyButtons();
+        }
+
+        function renderReplyButtons() {
+            const box = document.getElementById('reply-options');
+            const k = state.activeChat;
+            const btns = [];
+
+            if (k === 'anon') {
+                if (!state.asked.anon.cipher) btns.push({ lbl: 'Какой шифр защищает файл?', act: () => askAnon('cipher') });
+                if (!state.asked.anon.who) btns.push({ lbl: 'Кого проверять в первую очередь?', act: () => askAnon('who') });
+            } else {
+                const idx = parseInt(k[1], 10);
+                if (!state.asked[k].alibi) btns.push({ lbl: 'Где вы были в момент инцидента?', act: () => askSuspect(k, idx, 'alibi') });
+                if (!state.asked[k].motive) btns.push({ lbl: 'Были ли конфликты или давление?', act: () => askSuspect(k, idx, 'motive') });
+            }
+
+            box.innerHTML = '';
+            btns.forEach(b => {
+                const el = document.createElement('button');
+                el.className = 'px-3 py-2 rounded-xl bg-[#111a17] hover:bg-[#17231f] border border-[#2c5243] hover:border-emerald-400 text-xs text-white transition';
+                el.textContent = b.lbl;
+                el.onclick = b.act;
+                box.appendChild(el);
+            });
+
+            if (k !== 'anon') {
+                const pres = document.createElement('button');
+                pres.className = 'px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/50 text-amber-300 font-mono-crt text-xs transition';
+                pres.textContent = `🔎 Предъявить улику (${state.foundEvidence.length})`;
+                pres.onclick = openEvidenceModal;
+                box.appendChild(pres);
+            }
+        }
+
+        function askAnon(topic) {
+            state.asked.anon[topic] = true;
+            if (topic === 'cipher') {
+                pushChatMsg('anon', 'out', 'Какой шифр защищает файл?');
+                pushChatMsg('anon', 'in', state.hardcore ? 'Запусти «scan» в ТЕРМИНАЛЕ и определи кодировку сам.' : `Тип шифра: ${activeCase.cipherType.toUpperCase()}. Выполни «scan» и команду: ${activeCase.cmdHint}`, true);
+            } else {
+                pushChatMsg('anon', 'out', 'Кого проверять в первую очередь?');
+                pushChatMsg('anon', 'in', 'Сверь журнал доступа (logs) и трассировку (trace) с алиби каждого. Кто-то из них врёт.', true);
+            }
+        }
+
+        function askSuspect(k, idx, topic) {
+            const s = activeCase.suspects[idx];
+            state.asked[k][topic] = true;
+            if (topic === 'alibi') {
+                pushChatMsg(k, 'out', 'Где вы были в момент инцидента?');
+                pushChatMsg(k, 'in', s.alibi, true);
+            } else {
+                pushChatMsg(k, 'out', 'Были ли конфликты или давление?');
+                state.suspectTrust[idx] = Math.max(10, state.suspectTrust[idx] - 10);
+                pushChatMsg(k, 'in', `Зачем вы копаетесь в моей личной жизни? (${s.motive})`, true);
+            }
+        }
+
+        function openEvidenceModal() {
+            const list = document.getElementById('modal-ev-list');
+            if (!state.foundEvidence.length) {
+                list.innerHTML = '<div class="text-xs font-mono-crt text-[#7f9a90] p-4 text-center border border-dashed border-[#1d322a] rounded-xl">Улик пока нет. Используйте ТЕРМИНАЛ (logs / scan / trace).</div>';
+            } else {
+                list.innerHTML = state.foundEvidence.map(id => {
+                    const ev = activeCase.evidenceDB[id];
+                    return `
+                        <button onclick="presentEvidence('${id}')" class="w-full text-left p-3 rounded-xl bg-[#111a17] hover:bg-[#1a2622] border border-[#2c5243] hover:border-amber-400 transition">
+                            <div class="font-bold text-xs text-white">${ev.title}</div>
+                            <div class="text-[11px] text-[#7f9a90] mt-0.5">${ev.desc}</div>
+                        </button>
+                    `;
+                }).join('');
+            }
+            document.getElementById('modal-evidence').classList.remove('hidden');
+            document.getElementById('modal-evidence').classList.add('flex');
+        }
+
+        function closeEvidenceModal() {
+            document.getElementById('modal-evidence').classList.add('hidden');
+            document.getElementById('modal-evidence').classList.remove('flex');
+        }
+        document.getElementById('btn-close-modal').onclick = closeEvidenceModal;
+
+        function presentEvidence(evId) {
+            closeEvidenceModal();
+            const k = state.activeChat;
+            const idx = parseInt(k[1], 10);
+            const ev = activeCase.evidenceDB[evId];
+            pushChatMsg(k, 'out', `[Предъявлена улика: ${ev.title}]`);
+
+            if (idx === ev.targetIdx) {
+                state.suspectTrust[idx] = Math.max(5, state.suspectTrust[idx] - 20);
+                pushChatMsg(k, 'in', '...Откуда у вас это?! Я больше ничего не скажу без адвоката.', true);
+                sfx.clue();
+            } else {
+                state.suspectTrust[idx] = Math.max(5, state.suspectTrust[idx] - 15);
+                pushChatMsg(k, 'in', 'Это не имеет ко мне никакого отношения! Прекратите беспочвенные обвинения.', true);
+                addStrike(`Улика не относится к: ${activeCase.suspects[idx].name}`);
+            }
+        }
+
+        function renderEvidence() {
+            const grid = document.getElementById('evidence-grid');
+            document.getElementById('ev-counter').textContent = `${state.foundEvidence.length}/4`;
+            if (!state.foundEvidence.length) {
+                grid.innerHTML = '<div class="text-xs font-mono-crt text-[#7f9a90] p-4 border border-dashed border-[#1d322a] rounded-xl col-span-full text-center">Улики ещё не найдены. Проверьте ТЕРМИНАЛ.</div>';
+            } else {
+                grid.innerHTML = state.foundEvidence.map(id => {
+                    const ev = activeCase.evidenceDB[id];
+                    return `
+                        <div class="bg-[#111a17] border border-[#2c5243] rounded-xl p-3 space-y-1">
+                            <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono-crt text-[10px] font-bold">УЛИКА</span>
+                            <div class="font-bold text-sm text-white">${ev.title}</div>
+                            <div class="text-xs text-[#7f9a90] break-all">${ev.desc}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const sGrid = document.getElementById('suspects-grid');
+            sGrid.innerHTML = activeCase.suspects.map((s, i) => `
+                <div class="bg-[#111a17] border border-[#1d322a] rounded-xl p-3 space-y-1.5">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center font-mono-crt font-bold text-xs ${s.cls}">${s.avatar}</div>
+                        <div>
+                            <div class="font-bold text-sm text-white">${s.name}</div>
+                            <div class="font-mono-crt text-[10px] text-[#7f9a90]">${s.role}</div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-[#7f9a90]"><b>Алиби:</b> ${s.alibi}</div>
+                    <div class="text-xs text-[#7f9a90]"><b>Доверие:</b> ${state.suspectTrust[i]}%</div>
+                </div>
+            `).join('');
+        }
+
+        function renderVerdictButtons() {
+            const box = document.getElementById('verdict-grid');
+            box.innerHTML = activeCase.suspects.map((s, i) => `
+                <button onclick="accuseSuspect(${i})" class="text-left bg-[#111a17] hover:bg-rose-500/15 border border-[#1d322a] hover:border-rose-500 rounded-xl p-3 transition">
+                    <div class="font-mono-crt text-[10px] text-rose-400 font-bold mb-1">ОБВИНИТЬ</div>
+                    <div class="font-bold text-sm text-white">${s.name}</div>
+                    <div class="text-xs text-[#7f9a90]">${s.role}</div>
+                </button>
+            `).join('');
+        }
+
+        function accuseSuspect(idx) {
+            if (state.ended) return;
+            if (idx === activeCase.culpritIdx) finishGame('perfect');
+            else finishGame('wrong');
+        }
+
+        function unlockVault(keyRaw) {
+            const key = (keyRaw || '').trim().toUpperCase();
+            const msgEl = document.getElementById('vault-msg');
+            if (key === activeCase.plainKey.toUpperCase()) {
+                state.vaultUnlocked = true;
+                addEvidence('ev_vault');
+                msgEl.className = 'font-mono-crt text-xs mt-2 text-emerald-400';
+                msgEl.textContent = `✅ ОТКРЫТО: ${activeCase.evidenceDB.ev_vault.desc}`;
+                sfx.win();
+                return true;
+            }
+            msgEl.className = 'font-mono-crt text-xs mt-2 text-rose-400';
+            msgEl.textContent = '❌ НЕВЕРНЫЙ КЛЮЧ';
+            addStrike('Неверный ключ сейфа расшифровки');
+            return false;
+        }
+
+        document.getElementById('btn-vault-unlock').onclick = () => unlockVault(document.getElementById('vault-input').value);
+
+        /* =========================================================
+           5. ТЕРМИНАЛ (help, status, logs, scan, trace, b64, hex, caesar, bin, decrypt, clear)
+        ========================================================= */
+        const termOut = document.getElementById('term-output');
+        const termIn = document.getElementById('term-input');
+
+        function termPrint(text, cls = 'text-[#b7d4c8]') {
+            const div = document.createElement('div');
+            div.className = cls;
+            div.textContent = text;
+            termOut.appendChild(div);
+            termOut.scrollTop = termOut.scrollHeight;
+        }
+
+        function runCommand(raw) {
+            const line = raw.trim();
+            if (!line) return;
+            sfx.key();
+            termPrint(`detective@sec404:~$ ${line}`, 'text-emerald-400 font-bold');
+
+            const parts = line.split(/\s+/);
+            const cmd = parts[0].toLowerCase();
+            const rest = parts.slice(1).join(' ');
+
+            if (cmd === 'help') {
+                termPrint('Команды: help, status, logs, scan, trace, b64 <текст>, hex <код>, caesar <текст> <сдвиг>, bin <двоичный>, decrypt <ключ>, clear');
+            } else if (cmd === 'status') {
+                termPrint(`ДЕЛО: ${activeCase.title} | Улики: ${state.foundEvidence.length}/4 | Ошибки: ${state.strikes}/3 | Сейф: ${state.vaultUnlocked ? 'ОТКРЫТ' : 'ЗАКРЫТ'}`, 'text-cyan-400');
+            } else if (cmd === 'logs') {
+                termPrint(`[ЖУРНАЛ] Объект: ${activeCase.location}`);
+                termPrint(`[АНОМАЛИЯ] ${activeCase.evidenceDB.ev_log.desc}`, 'text-amber-400');
+                addEvidence('ev_log');
+            } else if (cmd === 'scan') {
+                termPrint('Сканирование подсети на скрытые файлы...');
+                termPrint(`Найден vault.enc [${activeCase.cipherType.toUpperCase()}]: ${activeCase.encodedKey}`, 'text-amber-400');
+                if (!state.hardcore) termPrint(`Подсказка: введите «${activeCase.cmdHint}»`, 'text-cyan-400');
+                addEvidence('ev_scan');
+            } else if (cmd === 'trace') {
+                termPrint('Трассировка исходящего соединения...');
+                termPrint(activeCase.evidenceDB.ev_trace.desc, 'text-amber-400');
+                addEvidence('ev_trace');
+            } else if (cmd === 'b64') {
+                try { termPrint(`=> ${decodeB64(rest)}`, 'text-emerald-300'); }
+                catch { termPrint('Ошибка: некорректная строка Base64.', 'text-rose-400'); }
+            } else if (cmd === 'hex') {
+                try { termPrint(`=> ${decodeHex(rest)}`, 'text-emerald-300'); }
+                catch { termPrint('Ошибка: некорректный Hex-код.', 'text-rose-400'); }
+            } else if (cmd === 'caesar') {
+                const shift = parseInt(parts[parts.length - 1], 10);
+                const txt = parts.slice(1, -1).join(' ');
+                if (isNaN(shift) || !txt) termPrint('Использование: caesar <текст> <сдвиг>', 'text-rose-400');
+                else termPrint(`=> ${caesarShift(txt, shift)}`, 'text-emerald-300');
+            } else if (cmd === 'bin') {
+                try { termPrint(`=> ${decodeBin(rest)}`, 'text-emerald-300'); }
+                catch { termPrint('Ошибка: некорректный двоичный код.', 'text-rose-400'); }
+            } else if (cmd === 'decrypt') {
+                if (unlockVault(rest)) termPrint('Сейф открыт! Финальная улика добавлена в досье.', 'text-emerald-400');
+            } else if (cmd === 'clear') {
+                termOut.innerHTML = '';
+            } else {
+                sfx.err();
+                termPrint(`Неизвестная команда: ${cmd}. Введите «help».`, 'text-rose-400');
+            }
+        }
+
+        termIn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                runCommand(termIn.value);
+                termIn.value = '';
+            }
+        });
+
+        document.querySelectorAll('.term-quick').forEach(btn => {
+            btn.addEventListener('click', () => runCommand(btn.dataset.cmd));
+        });
+
+        /* =========================================================
+           6. ВКЛАДКИ, 4 КОНЦОВКИ И НАВИГАЦИЯ
+        ========================================================= */
+        function switchTab(tab) {
+            state.activeTab = tab;
+            document.querySelectorAll('.game-tab').forEach(b => {
+                const isAct = b.dataset.tab === tab;
+                b.className = `game-tab flex-1 py-2.5 px-2 font-mono-crt text-xs sm:text-sm font-bold tracking-wider border-b-2 transition ${isAct ? 'border-emerald-500 text-emerald-400 bg-emerald-500/5' : 'border-transparent text-[#7f9a90] hover:text-white'}`;
+            });
+            ['chats', 'evidence', 'terminal'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tab);
+            });
+            if (tab === 'chats') { state.unreadChats[state.activeChat] = 0; renderContacts(); }
+            if (tab === 'evidence') { state.unreadEvidence = 0; renderEvidence(); }
+            if (tab === 'terminal') termIn.focus();
+            updateTopHUD();
+        }
+
+        document.querySelectorAll('.game-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+        function finishGame(type) {
+            state.ended = true;
+            clearInterval(timerInterval);
+
+            const mm = String(Math.floor(Math.max(0, state.timeLeft) / 60)).padStart(2, '0');
+            const ss = String(Math.max(0, state.timeLeft) % 60).padStart(2, '0');
+            const culprit = activeCase.suspects[activeCase.culpritIdx];
+
+            const tag = document.getElementById('end-tag');
+            const title = document.getElementById('end-title');
+            const desc = document.getElementById('end-desc');
+
+            if (type === 'perfect') {
+                sfx.win();
+                tag.className = 'inline-block px-3 py-1 rounded-full font-mono-crt text-xs font-bold bg-emerald-500/20 border border-emerald-500 text-emerald-400';
+                tag.textContent = 'ПОБЕДА';
+                title.textContent = 'ДЕЛО РАСКРЫТО ИДЕАЛЬНО';
+                desc.textContent = `Предатель — ${culprit.name} (${culprit.role}). Ключ доступа: ${activeCase.plainKey}.`;
+            } else {
+                sfx.err();
+                tag.className = 'inline-block px-3 py-1 rounded-full font-mono-crt text-xs font-bold bg-rose-500/20 border border-rose-500 text-rose-400';
+                tag.textContent = 'ПРОВАЛ';
+                title.textContent = type === 'wrong' ? 'НЕВЕРНОЕ ОБВИНЕНИЕ' : type === 'time' ? 'ВРЕМЯ ИСТЕКЛО' : 'ОТСТРАНЁН (3 ОШИБКИ)';
+                desc.textContent = `Настоящий виновный: ${culprit.name} (${culprit.role}). Ключ расшифровки: ${activeCase.plainKey}.`;
+            }
+
+            document.getElementById('stat-time').textContent = `${mm}:${ss}`;
+            document.getElementById('stat-strikes').textContent = `${state.strikes}/3`;
+            document.getElementById('stat-clues').textContent = `${state.foundEvidence.length}/4`;
+            document.getElementById('stat-cipher').textContent = state.vaultUnlocked ? 'ДА' : 'НЕТ';
+
+            document.getElementById('modal-ending').classList.remove('hidden');
+            document.getElementById('modal-ending').classList.add('flex');
+        }
+
+        function goMenu() {
+            clearInterval(timerInterval);
+            document.getElementById('modal-ending').classList.add('hidden');
+            document.getElementById('modal-ending').classList.remove('flex');
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-menu').classList.remove('hidden');
+        }
+
+        document.getElementById('btn-menu').onclick = goMenu;
+        document.getElementById('btn-replay').onclick = () => {
+            document.getElementById('modal-ending').classList.add('hidden');
+            document.getElementById('modal-ending').classList.remove('flex');
+            startCase(parseInt(activeCase.code.replace('№', ''), 10), activeCase.id.startsWith('C'));
+        };
+        document.getElementById('btn-next-random').onclick = () => {
+            document.getElementById('modal-ending').classList.add('hidden');
+            document.getElementById('modal-ending').classList.remove('flex');
+            startCase(Math.floor(Math.random() * 100) + 1, false);
+        };
+        document.getElementById('btn-random-case').onclick = () => startCase(Math.floor(Math.random() * 100) + 1, false);
+        document.getElementById('btn-launch-num').onclick = () => startCase(document.getElementById('input-case-num').value, false);
+
+        // Инициализация
+        renderClassicMenu();
+    </script>
+</body>
+</html>
